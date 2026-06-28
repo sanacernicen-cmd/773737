@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aggressive Store | Premium Selection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ff003c; /* Ярко-красный неоновый */
+            --accent-glow: rgba(255, 0, 60, 0.5);
+            --bg: #050505;
+            --card-bg: rgba(20, 20, 20, 0.6);
+            --text: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Скрываем стандартный курсор для кастомного */
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- АНИМИРОВАННЫЙ ФОН --- */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a0000 0%, #050505 100%);
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--accent);
+            filter: blur(150px);
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(20%, 20%); }
+        }
+
+        /* --- КАСТОМНЫЙ КУРСОР --- */
+        #cursor {
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+        }
+
+        /* --- HEADER --- */
+        header {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 0.9;
+            background: linear-gradient(to bottom, #fff 30%, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px
+
+
+;
+        }
+
+        header p {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- GRID & CARDS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            opacity: 0;
+            transform: translateY(50px);
+            overflow: hidden;
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(255, 0, 60, 0.2);
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .description {
+            color: var(--text-dim);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            min-height: 60px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-dim);
+            font-weight: 400;
+        }
+
+        .buy-btn {
+            background: var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .card:hover .buy-btn {
+            background: white;
+            color: black;
+        }
+
+        /* PREMIUM CARD STYLE */
+        .card.premium {
+            background: linear-gradient(145deg, rgba(255, 0, 60, 0.1), rgba(20, 20, 20, 0.6));
+            border: 1px solid var(--accent);
+        }
+
+        .card.premium::before {
+            content: "PREMIUM";
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--accent);
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.7rem;
+            font-weight: 900;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        /* Mobile adjustments */
+        max-width: 768px {
+            * { cursor: auto !important; }
+            #cursor { display: none; }
+            header h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <div class="bg-glow">
+        <div class="blob"></div>
+    </div>
+
+    <header>
+        <h1>AGGRESSIVE</h1>
+        <p>Digital Goods & Premium Assets</p>
+    </header>
+
+    <div class="container">
+        <!-- Карточка 1 -->
+        <a href="https://t.me/AggressiveOwner" class="card-link">
+            &
+
+
+lt;div class="card">
+                <h3>Fix PNG</h3>
+                <p class="description">Профессиональная обработка и исправление ваших PNG файлов за считанные минуты.</p>
+                <div class="price-row">
+                    <div class="price">100<span>₽</span></div>
+                    <div class="buy-btn">Купить</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Карточка 2 -->
+        <a href="https://t.me/AggressiveOwner" class="card-link">
+            <div class="card">
+                <h3>Capt Build</h3>
+                <p class="description">Максимальный FPS, уникальные плагины и глубокая оптимизация для комфортной игры.</p>
+                <div class="price-row">
+                    <div class="price">150<span>₽</span></div>
+                    <div class="buy-btn">Купить</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Карточка 3 (Premium) -->
+        <a href="https://t.me/AggressiveOwner" class="card-link">
+            <div class="card premium">
+                <h3>Private Access</h3>
+                <p class="description">Все наши эксклюзивные сборки, слитые худы, читы и дополнения к Radmir/Hassle.</p>
+                <div class="price-row">
+                    <div class="price">700<span>₽</span></div>
+                    <div class="buy-btn">Получить</div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <footer>
+        &copy; 2025 Aggressive Store. Designed for Excellence.
+    </footer>
+
+    <script>
+        // 1. Кастомный курсор
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Увеличение курсора при наведении на ссылки
+        document.querySelectorAll('a, .card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(3)');
+            el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+        });
+
+        // 2. Анимация появления карточек
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // 3. Эффект параллакса для фона (движение за мышью)
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            document.querySelector('.blob').style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+    </script>
+</body>
+</html>
